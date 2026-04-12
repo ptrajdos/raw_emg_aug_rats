@@ -22,6 +22,7 @@ PDOC= pdoc3
 PYTHON=python
 SYSPYTHON=python
 PIP=pip
+TOX=tox
 PYTEST=pytest
 PYLINT= pylint
 FLAKE8= flake8
