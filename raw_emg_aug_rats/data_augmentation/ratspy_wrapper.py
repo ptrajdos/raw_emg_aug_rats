@@ -11,7 +11,7 @@ import numpy as np
 from sklearn.exceptions import NotFittedError
 
 import ratspy as rpy
-from copy import deepcopy
+from copy import copy, deepcopy
 
 
 class RatspyWrapper(SamplerMixin, RawSignalsAugumenter ):
@@ -30,8 +30,17 @@ class RatspyWrapper(SamplerMixin, RawSignalsAugumenter ):
         if self.aug_pipeline is None:
             pipeline = rpy.AugmentationPipeline() + rpy.Scaling(min=0.1, max=0.5)
             return pipeline
-
-        return deepcopy(self.aug_pipeline)
+        return copy(self.aug_pipeline)
+    
+    def __deepcopy__(self, memo):
+        new_instance = type(self)(
+            aug_pipeline=None,
+            parallel=self.parallel,
+        )
+        memo[id(self)] = new_instance
+        if self.aug_pipeline is not None:
+            new_instance.aug_pipeline = copy(self.aug_pipeline)
+        return new_instance
 
     def fit(
         self,
